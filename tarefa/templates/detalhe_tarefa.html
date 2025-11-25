@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ tarefa.nome }}{% endblock %}
+
+{% block main %}
+    <h1 style="text-align: center;">{{ tarefa.nome }}</h1>
+    <div class="container">
+        <br>
+        <p>{{ tarefa.descricao }}</p>
+        <h2>Criada em: {{ tarefa.data_criacao }}</h2>
+        <br>
+        <h2>Concluida em:  {{ tarefa.data_conclusao }}</h2>
+        <br>
+        <h2>concluida: {% if tarefa.concluida %} Sim {% else %} Não {% endif %}</h2>
+        <br>
+        <a href="{% url 'lista_tarefas' %}" class="btn btn-primary">Voltar</a>
+        {% if not tarefa.concluida %}
+            <a href="{% url 'concluir_tarefa' tarefa_id=tarefa.id %}" class="btn btn-warning">Concluir</a>
+        {% endif %}
+        {% if tarefa.concluida %}
+            <a href="{% url 'desfazer_tarefa' tarefa_id=tarefa.id %}" class="btn btn-warning">Reabrir</a>
+        {% endif %}
+        <a href="{% url 'deletar_tarefa' tarefa_id=tarefa.id %}" class="btn btn-danger">Deletar</a>
+    </div>
+{% endblock %}

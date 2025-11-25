@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Tarefa{% endblock %}
+
+{% load crispy_forms_tags %}
+
+{% block main %}
+    <h1 style="text-align: center;">Editar a Tarefa: {{ tarefa.nome }}</h1>
+    <br>
+    <form method="post" class="post-form">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="save btn btn-primary">Salvar</button>
+    </form>
+{% endblock %}
